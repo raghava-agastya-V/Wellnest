@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wellnest: Learn, Log, Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#143A36; --teal2:#1F4F49; --lime:#C8ED6B; --coral:#FF7059; --aqua:#7ACFD0; --amber:#FFC857;
+  --cream:#FAF6EA; --card:#FFFDF7; --mint:#E6EEDB; --muted:#55696A; --line:#DAD9C6; --over:#C2351F;
+  --font:'Roboto',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--teal);font:16px/1.5 var(--font)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* header */
+.hero{background:var(--teal);color:#fff}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:16px;padding-bottom:14px}
+.brand b{display:block;font-size:34px;font-weight:900;letter-spacing:.01em;line-height:1}
+.brand span{color:var(--lime);font-weight:700;font-size:15px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#CFE3DB;padding:9px 16px;border-radius:4px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--lime);color:var(--teal);font-weight:700}
+.helpbtn{border:0;background:var(--coral);color:var(--teal);font-weight:700;padding:9px 16px;border-radius:4px}
+.hero-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* shared */
+main{padding:22px 0 10px}
+.datebar{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.datebar h1{font-size:30px;min-width:140px}
+.round{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;line-height:1}
+.ghost{border:1px solid var(--teal);background:transparent;border-radius:4px;padding:7px 14px;font-weight:500}
+.datebar input[type=date]{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:7px 10px}
+.greet{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border-top:6px solid var(--aqua);padding:20px 22px;margin-bottom:20px;box-shadow:0 1px 0 var(--line)}
+.card.lime{border-color:var(--lime)}.card.coral{border-color:var(--coral)}.card.amber{border-color:var(--amber)}
+.card h2{font-size:23px;margin-bottom:4px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hint{margin:0 0 14px;color:var(--muted)}
+.note{margin-bottom:16px;background:#FFF0C2;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.note button{border:0;background:var(--teal);color:#fff;border-radius:4px;padding:7px 14px;font-weight:700;white-space:nowrap}
+.btn{border:0;background:var(--teal);color:#fff;font-weight:700;border-radius:4px;padding:10px 20px}
+.btn.alt{background:var(--lime);color:var(--teal)}
+.btn.danger{background:transparent;color:var(--over);border:1px solid var(--over)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+
+/* summary */
+.summary{background:var(--mint);border-top:6px solid var(--lime);padding:24px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;margin-bottom:20px}
+@media(max-width:560px){.summary{grid-template-columns:1fr;justify-items:center}.macros{width:100%}}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{width:200px;height:200px;transform:rotate(-90deg)}
+.ring .track{stroke:#fff}
+.ring .bar{stroke:var(--teal);transition:stroke-dashoffset .6s ease}
+.ring.over .bar{stroke:var(--over)}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .big{font-size:46px;font-weight:900;line-height:1}
+.ring .sub{font-size:14px;color:var(--muted);margin-top:4px}
+.ring .small{font-size:13px;color:var(--muted);margin-top:8px}
+.macros{display:grid;gap:16px;width:100%}
+.macro .lab{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:6px}
+.macro .lab span{font-weight:400;color:var(--muted)}
+.macro .rail{height:12px;background:#fff;overflow:hidden}
+.macro .fill{height:100%;transition:width .5s ease}
+.macro.over .fill{background:var(--over)!important}
+
+/* meals */
+.meal{padding:14px 0 4px;border-top:2px solid var(--teal)}
+.meal:first-of-type{border-top:0;padding-top:4px}
+.meal header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.meal h3{font-size:19px}
+.meal .sub{color:var(--muted);font-size:15px}
+.meal ul{list-style:none;margin:6px 0 0;padding:0}
+.meal li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.meal li .nm{flex:1;min-width:0}
+.meal li b{font-weight:700}
+.meal li small{display:block;color:var(--muted);font-size:13.5px}
+.meal li .k{font-weight:700;font-variant-numeric:tabular-nums}
+.meal li .x{border:0;background:transparent;color:var(--muted);width:32px;height:32px;border-radius:50%;font-size:20px}
+.meal li .x:hover{background:var(--mint);color:var(--over)}
+.meal .empty{color:var(--muted);font-size:15px;padding:6px 0}
+.add{margin:10px 0 8px;border:1.5px dashed var(--teal);background:transparent;font-weight:700;border-radius:4px;padding:8px 14px}
+.add:hover{background:var(--mint)}
+
+/* suggestions */
+.suggest{background:var(--teal);color:#EAF6F1;padding:22px;margin-bottom:20px;border-top:6px solid var(--lime)}
+.suggest .eyebrow{color:var(--aqua)}
+.suggest h2{color:#fff;font-size:26px;margin:4px 0 4px}
+.suggest .lead{margin:0 0 14px;color:#B9D3CA;font-size:15px}
+.gap{background:var(--teal2);padding:14px 16px;margin-bottom:14px}
+.gap .eyebrow{display:block;margin-bottom:8px}
+.gaprow{margin:10px 0}
+.gaprow .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.gaprow .t b{font-weight:700;color:#fff}
+.gaprow .t em{font-style:normal;color:var(--lime);font-weight:700}
+.gaprow .t em.o{color:var(--amber)}
+.gaprow .r{height:7px;background:#12302C;margin-top:5px}
+.gaprow .r i{display:block;height:100%;background:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips button{border:1px solid #4A7066;background:transparent;color:#DDEEE8;border-radius:4px;padding:5px 12px;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--teal);font-weight:700}
+.sug{list-style:none;margin:0;padding:0}
+.sug li{padding:12px 0;border-top:1px solid #2F5951}
+.sug .top{display:flex;align-items:flex-start;gap:12px}
+.sug .nm{flex:1;min-width:0}
+.sug b{display:block;color:#fff}
+.sug small{display:block;color:#B9D3CA;font-size:13.5px}
+.sug .why{color:var(--lime);font-weight:500}
+.sug .acts{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.sug .acts .a{border:0;background:var(--lime);color:var(--teal);font-weight:700;border-radius:4px;padding:6px 16px}
+.sug .acts .h{border:0;background:transparent;color:#B9D3CA;font-size:12.5px;text-decoration:underline;padding:2px}
+.suggest details{margin-top:12px;color:#B9D3CA;font-size:14.5px}
+.suggest summary{cursor:pointer;color:var(--aqua);font-weight:500}
+.suggest ol{margin:8px 0 0;padding-left:20px}
+.suggest .done{padding:6px 0}
+
+/* habits + quiz tile */
+.habit{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.habit:first-of-type{border-top:0}
+.habit b{font-weight:700}
+.habit small{color:var(--muted);display:block}
+.cups{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.cups button{width:30px;height:38px;border-radius:4px 4px 10px 10px;border:2px solid var(--teal);background:transparent;padding:0}
+.cups button[aria-pressed="true"]{background:var(--aqua)}
+.habit input{width:84px;border:1px solid var(--line);border-radius:4px;padding:7px 8px;background:#fff;text-align:right}
+.habit .mini{border:1px solid var(--teal);background:transparent;border-radius:4px;padding:5px 10px;font-weight:500;margin-left:6px}
+.qtile p{margin:0 0 12px}
+.badge{display:inline-block;background:var(--amber);padding:2px 10px;font-weight:700;font-size:14px;border-radius:3px}
+
+/* learn */
+.quiz{background:var(--coral);padding:26px;border-top:0}
+.quiz .eyebrow{color:var(--teal)}
+.quiz h2{font-size:30px;margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{text-align:left;border:0;background:var(--card);padding:14px 16px;min-height:78px;font-weight:700;border-radius:2px;display:flex;gap:12px;align-items:flex-start}
+.opt .L{font-size:24px;font-weight:900}
+.opt:nth-child(2){background:var(--lime)}.opt:nth-child(3){background:var(--aqua)}.opt:nth-child(4){background:var(--amber)}
+.opt[disabled]{cursor:default}
+.opt.right{outline:4px solid var(--teal)}
+.opt.wrong{opacity:.55;text-decoration:line-through}
+.explain{margin-top:16px;background:var(--teal);color:#fff;padding:14px 18px}
+.explain b{color:var(--lime)}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.result big{display:block;font-size:56px;font-weight:900;line-height:1}
+.review{margin:14px 0 0;padding:0;list-style:none}
+.review li{background:rgba(255,255,255,.55);padding:10px 14px;margin-bottom:8px}
+.review small{display:block;color:var(--teal)}
+.lib details{border-top:1px solid var(--line);padding:12px 0}
+.lib details:first-of-type{border-top:0}
+.lib summary{font-weight:700;font-size:18px;cursor:pointer}
+.lib ul{margin:8px 0 0;padding-left:20px}
+.lib li{margin:4px 0}
+
+/* track */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 20px}
+.stat{background:var(--card);border-left:6px solid var(--lime);padding:12px 14px}
+.stat:nth-child(2){border-color:var(--coral)}.stat:nth-child(3){border-color:var(--aqua)}.stat:nth-child(4){border-color:var(--amber)}
+.stat b{display:block;font-size:28px;font-weight:900;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+.chart{width:100%;height:auto;display:block}
+.chart text{font:500 12px var(--font);fill:var(--muted)}
+table.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:2px solid var(--teal)}
+.hist td{padding:9px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist button{border:0;background:transparent;text-decoration:underline;font-weight:700;padding:0}
+.scroll{overflow-x:auto}
+
+/* forms */
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:4px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 11px;background:#fff}
+.field small{color:var(--muted);font-size:13px}
+.check{margin-top:12px;font-size:15px;color:var(--muted)}
+.check.warn{color:var(--over)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pills button{border:1.5px solid var(--teal);background:transparent;border-radius:4px;padding:6px 12px;font-weight:500}
+.pills button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.hiddenlist{list-style:none;margin:8px 0 0;padding:0}
+.hiddenlist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hiddenlist button{border:0;background:transparent;text-decoration:underline;font-weight:700}
+.calc-out{margin-top:14px;padding:14px 16px;background:var(--mint);display:none}
+.calc-out.show{display:block}
+
+/* dialogs */
+dialog{border:0;border-radius:4px;padding:0;width:min(580px,calc(100vw - 24px));max-height:92vh;background:var(--card);color:var(--teal)}
+dialog::backdrop{background:rgba(20,58,54,.6)}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 8px;gap:10px}
+.dhead h2{font-size:22px}
+.dhead select{border:1px solid var(--line);border-radius:4px;padding:5px 8px;background:#fff}
+.close{border:0;background:transparent;font-size:26px;width:36px;height:36px;border-radius:50%}
+.dtabs{display:flex;gap:6px;padding:0 20px 8px}
+.dtabs button{border:0;background:transparent;font-weight:700;color:var(--muted);padding:6px 4px;margin-right:10px;border-bottom:3px solid transparent}
+.dtabs button[aria-selected="true"]{color:var(--teal);border-color:var(--coral)}
+.dbody{padding:0 20px 12px}
+.dbody input[type=search]{width:100%;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.opts2{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14.5px;color:var(--muted)}
+.opts2 label{display:flex;gap:6px;align-items:center}
+.results{list-style:none;margin:8px 0 0;padding:0;max-height:32vh;overflow:auto}
+.results button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;border:0;background:transparent;padding:9px 8px;border-bottom:1px solid var(--line)}
+.results button:hover,.results button[aria-pressed="true"]{background:var(--mint)}
+.results small{color:var(--muted);display:block}
+.results .al{color:var(--over)}
+.results .kc{font-weight:700;white-space:nowrap;text-align:right}
+.results .kc small{font-weight:400}
+.dfoot{padding:14px 20px;border-top:1px solid var(--line)}
+.portion{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.portion input{width:90px;border:1px solid var(--line);border-radius:4px;padding:7px 8px;background:#fff}
+.portion .u{border:1px solid var(--teal);background:transparent;border-radius:4px;padding:5px 10px;font-size:14px}
+.est{background:#FFF0C2;padding:10px 14px;font-size:14.5px;margin-bottom:10px}
+.est b{display:block}
+.helplist{margin:0;padding:0;list-style:none}
+.helplist li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.helplist b{font-size:20px}
+.helplist a{color:var(--teal);font-weight:700}
+.disc{background:var(--teal);color:#fff;padding:12px 16px;margin:14px 20px 18px;font-weight:700;text-align:center}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--teal);color:#fff;padding:10px 18px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:calc(100vw - 32px)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:var(--teal);color:#CFE3DB;margin-top:30px;padding:22px 0 34px;font-size:14px}
+footer .wrap{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+footer .sdg{background:var(--lime);color:var(--teal);padding:8px 14px;font-weight:700;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---- polish ---- */
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{background:radial-gradient(900px 420px at 90% -5%,#E9F6C4,transparent 65%),var(--cream)}
+h1,h2,h3,.brand b,.ring .big,.stat b{font-family:'Nunito',var(--font)}
+.hero{background:linear-gradient(135deg,#143A36,#23665B);border-radius:0 0 28px 28px;box-shadow:0 14px 30px -18px rgba(20,58,54,.7)}
+.brand b::after{content:"🌱";display:inline-block;margin-left:8px;font-size:.8em;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(16deg) scale(1.1)}}
+.tabs button,.helpbtn,.btn,.ghost,.add,.note button,.chips button,.round{border-radius:999px;transition:transform .15s,background .2s,box-shadow .2s}
+.tabs button:hover{background:rgba(255,255,255,.14)}
+.btn:hover,.helpbtn:hover,.ghost:hover,.round:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(20,58,54,.5)}
+.btn:active,.helpbtn:active,.add:active,.round:active,.tabs button:active{transform:scale(.95)}
+.card,.summary,.suggest,.note,.gap{border-radius:18px}
+.card,.summary,.suggest{box-shadow:0 10px 26px -18px rgba(20,58,54,.55);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(20,58,54,.6)}
+section:not([hidden]){animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.macro .rail,.macro .fill,.gaprow .r,.gaprow .r i{border-radius:99px}
+.meal li{border-radius:10px;padding-left:6px;padding-right:6px;transition:background .15s}
+.meal li:hover{background:rgba(200,237,107,.22)}
+input,select,textarea{border-radius:10px}
+.greet{font-size:18px;color:var(--teal)}
+.demo{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(90deg,#E4F6B4,#CDEEE3);border-radius:16px;padding:14px 18px;margin-bottom:16px}
+#helpDlg{border:0;border-radius:22px}
+#toast{border-radius:999px;padding:11px 22px}
+footer{border-radius:28px 28px 0 0}
+</style>
+</head>
+<body>
+
+<a class="sr" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><b>Wellnest</b><span>Learn / Log / Track</span></div>
+    <div class="hero-row">
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" data-tab="today" aria-selected="true">Today</button>
+        <button role="tab" data-tab="learn" aria-selected="false">Learn</button>
+        <button role="tab" data-tab="track" aria-selected="false">Track</button>
+        <button role="tab" data-tab="me" aria-selected="false">Profile</button>
+      </nav>
+      <button class="helpbtn" id="helpBtn">Get help</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- TODAY -->
+  <section id="tab-today">
+    <div class="datebar">
+      <button class="round" id="prev" aria-label="Previous day">&#8249;</button>
+      <h1 id="dateLabel">Today</h1>
+      <button class="round" id="next" aria-label="Next day">&#8250;</button>
+      <input type="date" id="datePick" aria-label="Pick a date">
+      <button class="ghost" id="toToday">Jump to today</button>
+    </div>
+    <p class="greet" id="greet"></p>
+    <div id="goalNote"></div>
+    <div id="demoBar" class="demo" hidden><span>👋 New here? See Wellnest in action with a week of sample data.</span><button class="btn alt" id="demoBtn">Try a sample week</button></div>
+    <div class="grid">
+      <div>
+        <section class="summary" aria-label="Daily summary">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="18"/>
+              <circle class="bar" id="ringBar" cx="100" cy="100" r="84" fill="none" stroke-width="18" stroke-linecap="butt" stroke-dasharray="527.8" stroke-dashoffset="527.8"/>
+            </svg>
+            <div class="mid" aria-live="polite">
+              <div class="big" id="ringBig">0</div>
+              <div class="sub" id="ringSub">kcal left</div>
+              <div class="small" id="ringSmall"></div>
+            </div>
+          </div>
+          <div class="macros" id="macros"></div>
+        </section>
+        <section class="card" aria-label="Meal log">
+          <span class="eyebrow">Meal log</span>
+          <div id="meals"></div>
+        </section>
+      </div>
+      <aside>
+        <section class="suggest" id="suggest" aria-label="Macro-gap suggestions"></section>
+        <section class="card amber" id="habits" aria-label="Daily habits"></section>
+        <section class="card coral qtile" id="qtile" aria-label="Daily quiz"></section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="tab-learn" hidden>
+    <div class="card quiz" id="quizBox" aria-live="polite"></div>
+    <div class="card lime lib">
+      <span class="eyebrow">Health library</span>
+      <h2>Short guides for everyday habits</h2>
+      <p class="hint">General awareness only. For personal medical advice, speak to a clinician.</p>
+      <div id="library"></div>
+    </div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="tab-track" hidden>
+    <div class="stats" id="trackStats"></div>
+    <div class="card">
+      <span class="eyebrow">Weekly trends</span>
+      <h2 id="trendTitle">Calories</h2>
+      <div class="chips" id="trendChips" role="group" aria-label="Metric" style="margin:10px 0"></div>
+      <div id="trendChart"></div>
+    </div>
+    <div class="card amber">
+      <span class="eyebrow">History</span>
+      <h2>Last 14 days</h2>
+      <div class="scroll"><table class="hist" id="hist"></table></div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="tab-me" hidden>
+    <div class="card">
+      <span class="eyebrow">Profile and food preferences</span>
+      <h2>Your profile</h2>
+      <p class="hint">Preferences filter your food search and suggestions. Allergy tags are a guide only, so always check the real label or ingredients.</p>
+      <div class="fields">
+        <div class="field"><label for="pName">Name (optional)</label><input id="pName" maxlength="30" autocomplete="given-name"></div>
+        <div class="field"><label for="pDiet">Diet</label>
+          <select id="pDiet"><option value="veg">Vegetarian (no egg)</option><option value="egg">Eggetarian</option><option value="any">No restriction</option></select></div>
+      </div>
+      <div class="field" style="margin-top:14px"><label>Exclusions and allergies</label>
+        <div class="pills" id="pAllergens" role="group" aria-label="Exclusions"></div></div>
+      <div id="hiddenWrap" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card lime">
+      <span class="eyebrow">Targets</span>
+      <h2>Your daily goals</h2>
+      <p class="hint">Set your own. These drive the ring, the macro bars and the suggestions.</p>
+      <div class="fields">
+        <div class="field"><label for="gKcal">Calories (kcal)</label><input id="gKcal" type="number" min="800" step="10" inputmode="numeric"></div>
+        <div class="field"><label for="gP">Protein (g)</label><input id="gP" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="gC">Carbs (g)</label><input id="gC" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="gF">Fat (g)</label><input id="gF" type="number" min="0" step="1" inputmode="numeric"></div>
+        <div class="field"><label for="gW">Water (glasses)</label><input id="gW" type="number" min="1" max="20" inputmode="numeric"><small>1 glass = 250 ml</small></div>
+        <div class="field"><label for="gS">Sleep (hours)</label><input id="gS" type="number" min="4" max="12" step="0.5" inputmode="decimal"></div>
+        <div class="field"><label for="gA">Activity (minutes)</label><input id="gA" type="number" min="0" max="300" step="5" inputmode="numeric"></div>
+      </div>
+      <div class="check" id="macroCheck" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="saveGoals">Save goals</button></div>
+    </div>
+
+    <div class="card coral">
+      <h2>Not sure what to aim for?</h2>
+      <p class="hint">Get a starting point from your details. These are rough estimates, not medical advice.</p>
+      <div class="fields">
+        <div class="field"><label for="cAge">Age</label><input id="cAge" type="number" min="12" max="100" inputmode="numeric"></div>
+        <div class="field"><label for="cSex">Sex</label><select id="cSex"><option value="m">Male</option><option value="f">Female</option></select></div>
+        <div class="field"><label for="cH">Height (cm)</label><input id="cH" type="number" min="100" max="230" inputmode="numeric"></div>
+        <div class="field"><label for="cW">Weight (kg)</label><input id="cW" type="number" min="30" max="250" inputmode="decimal"></div>
+        <div class="field"><label for="cAct">Activity</label>
+          <select id="cAct"><option value="1.2">Mostly sitting</option><option value="1.375" selected>Light, 1 to 3 days a week</option><option value="1.55">Moderate, 3 to 5 days</option><option value="1.725">Very active, 6 to 7 days</option></select></div>
+        <div class="field"><label for="cAim">Aim</label>
+          <select id="cAim"><option value="lose">Lose fat</option><option value="keep" selected>Maintain weight</option><option value="gain">Build muscle</option></select></div>
+      </div>
+      <div class="row"><button class="btn alt" id="calcBtn">Calculate</button></div>
+      <div class="calc-out" id="calcOut" aria-live="polite"></div>
+    </div>
+
+    <div class="card amber">
+      <h2>Your data</h2>
+      <p class="hint">Profiles and logs are saved in this browser only. Download a backup before clearing browser data.</p>
+      <div class="row" style="margin-top:0">
+        <button class="btn alt" id="exportBtn">Download backup</button>
+        <button class="btn danger" id="resetBtn">Delete all data</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Wellnest supports awareness.</b> It does not diagnose, prescribe or replace a clinician. Food values are estimates and portion and recipe variation matter.</div>
+    <div class="sdg">SDG 3 &nbsp;Good Health &amp; Well-being</div>
+  </div>
+</footer>
+
+<!-- Add food dialog -->
+<dialog id="addDlg" aria-labelledby="dlgTitle">
+  <div class="dhead">
+    <h2 id="dlgTitle">Log food</h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <label class="sr" for="dMeal">Meal</label>
+      <select id="dMeal"></select>
+      <button class="close" id="dClose" aria-label="Close">&times;</button>
+    </div>
+  </div>
+  <div class="dtabs" role="tablist">
+    <button role="tab" data-dtab="search" aria-selected="true">1. Search food</button>
+    <button role="tab" data-dtab="custom" aria-selected="false">Add your own</button>
+  </div>
+  <div class="dbody" id="dSearch">
+    <label class="sr" for="q">Search foods</label>
+    <input type="search" id="q" placeholder="Try dal, roti, paneer, banana..." autocomplete="off">
+    <div class="opts2"><label><input type="checkbox" id="showAll"> Also show foods my profile excludes</label></div>
+    <ul class="results" id="results"></ul>
+  </div>
+  <div class="dbody" id="dCustom" hidden>
+    <p class="hint" style="margin-top:0">Enter nutrition values per 100 g. You can find them on the pack label.</p>
+    <form id="customForm">
+      <div class="fields">
+        <div class="field" style="grid-column:1/-1"><label for="cuName">Food name</label><input id="cuName" required maxlength="60"></div>
+        <div class="field"><label for="cuK">Calories per 100 g</label><input id="cuK" type="number" min="0" step="any" required></div>
+        <div class="field"><label for="cuP">Protein (g)</label><input id="cuP" type="number" min="0" step="any" value="0"></div>
+        <div class="field"><label for="cuC">Carbs (g)</label><input id="cuC" type="number" min="0" step="any" value="0"></div>
+        <div class="field"><label for="cuF">Fat (g)</label><input id="cuF" type="number" min="0" step="any" value="0"></div>
+        <div class="field"><label for="cuU">One portion is called</label><input id="cuU" placeholder="plate" maxlength="20"></div>
+        <div class="field"><label for="cuG">Grams in one portion</label><input id="cuG" type="number" min="1" step="any" value="100"></div>
+        <div class="field"><label for="cuD">Diet type</label><select id="cuD"><option value="v">Vegetarian</option><option value="e">Contains egg</option><option value="n">Non-vegetarian</option></select></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label>Contains</label><div class="pills" id="cuAl"></div></div>
+      <div class="row"><button class="btn" type="submit">Save food</button></div>
+    </form>
+  </div>
+  <div class="dfoot" id="dFoot">
+    <div id="pickBox"><span class="hint" style="margin:0">Pick a food, then choose a portion.</span></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="dAdd" disabled>Add to log</button></div>
+  </div>
+</dialog>
+
+<!-- Help dialog -->
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dhead"><h2 id="helpTitle">Trusted help and emergency numbers</h2><button class="close" id="helpClose" aria-label="Close">&times;</button></div>
+  <div class="dbody">
+    <ul class="helplist">
+      <li><div><b>112</b><br><small>National emergency number in India</small></div></li>
+      <li><div><b>108</b><br><small>Ambulance, available in most states</small></div></li>
+      <li><div><b>14416</b><br><small>Tele-MANAS, free mental health support, 24 hours. Also 1-800-891-4416.</small></div></li>
+    </ul>
+    <p style="margin:14px 0 6px">Outside India, call your local emergency number. For prevention and health information:</p>
+    <ul class="helplist">
+      <li><a href="https://www.who.int/health-topics" target="_blank" rel="noopener">World Health Organization: health topics</a></li>
+      <li><a href="https://mohfw.gov.in" target="_blank" rel="noopener">Ministry of Health and Family Welfare, India</a></li>
+    </ul>
+  </div>
+  <div class="disc">Wellnest supports awareness. It does not diagnose, prescribe or replace a clinician.</div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= DATA ================= */
+const MEALS=[['breakfast','Breakfast','b'],['lunch','Lunch','l'],['snacks','Snacks','s'],['dinner','Dinner','d']];
+const MEALNAME={},MEALCODE={};MEALS.forEach(m=>{MEALNAME[m[0]]=m[1];MEALCODE[m[0]]=m[2];});
+const MN={p:'protein',c:'carbs',f:'fat'};
+const ALLERGENS=[['gluten','Gluten (wheat)'],['dairy','Milk and dairy'],['egg','Egg'],['peanut','Peanut'],['nuts','Tree nuts'],['soy','Soy'],['fish','Fish']];
+
+// name, kcal, protein, carbs, fat (all per 100 g), portion name, grams per portion, diet (v/e/n), contains, usual meals
+const RAW=[
+['Roti (chapati)',250,7.5,45,6,'roti',40,'v','gluten','ld'],
+['Plain paratha',330,7,46,13,'paratha',60,'v','gluten,dairy','bld'],
+['Aloo paratha',322,6.7,44,12,'paratha',90,'v','gluten,dairy','b'],
+['Thepla',300,9,42,10,'thepla',35,'v','gluten','bd'],
+['Steamed rice',130,2.7,28,0.3,'cup',160,'v','','ld'],
+['Veg biryani',165,3.5,27,5,'plate',250,'v','dairy','ld'],
+['Khichdi',110,4,19,2,'bowl',200,'v','','ld'],
+['Curd rice',115,3,19,3,'bowl',200,'v','dairy','l'],
+['Dal tadka',90,4.5,12,2.5,'bowl',200,'v','','ld'],
+['Rajma curry',105,5.5,16,2,'bowl',200,'v','','ld'],
+['Chana masala',120,5.5,17,3.5,'bowl',200,'v','','ld'],
+['Kadhi',75,2.5,6,4.5,'bowl',200,'v','dairy','ld'],
+['Palak paneer',140,7,4.5,11,'bowl',200,'v','dairy','ld'],
+['Paneer bhurji',200,12,4,15,'bowl',130,'v','dairy','bld'],
+['Paneer tikka',280,18,6,20,'piece',25,'v','dairy','sd'],
+['Paneer (raw)',265,18,4,20,'serving',50,'v','dairy','s'],
+['Mixed veg sabzi',65,1.5,7,3.5,'bowl',200,'v','','ld'],
+['Sambar',65,3,10,1.5,'bowl',200,'v','','bld'],
+['Idli',130,4,26,0.5,'idli',50,'v','','b'],
+['Plain dosa',190,4.3,36,4,'dosa',70,'v','','bd'],
+['Masala dosa',170,3.5,25,6,'dosa',150,'v','','bd'],
+['Poha',125,2.5,22,3,'plate',200,'v','peanut','b'],
+['Upma',115,2.5,17.5,4,'plate',200,'v','gluten','b'],
+['Dhokla',160,6,24,4,'piece',25,'v','','bs'],
+['Khakhra',400,10,60,13,'khakhra',15,'v','gluten','s'],
+['Moong dal chilla',165,10,20,5,'chilla',60,'v','','bs'],
+['Oats with milk',76,3.2,12,2,'bowl',250,'v','gluten,dairy','b'],
+['Bread',265,9,49,3,'slice',30,'v','gluten','bs'],
+['Veg sandwich',147,4.7,21,4.7,'sandwich',150,'v','gluten,dairy','bs'],
+['Sprouts salad',110,8,18,1,'bowl',100,'v','','sl'],
+['Boiled chickpeas',164,9,27,2.6,'bowl',165,'v','','sl'],
+['Roasted chana',367,20,60,6,'handful',30,'v','','s'],
+['Soya chunks (dry)',345,52,33,0.5,'serving',50,'v','soy','ld'],
+['Tofu',76,8,2,4.8,'serving',100,'v','soy','ld'],
+['Whey protein',400,80,10,5,'scoop',30,'v','dairy','bs'],
+['Curd (dahi)',60,3.5,5,3,'bowl',100,'v','dairy','bls'],
+['Buttermilk (chaas)',20,1,2.5,0.5,'glass',200,'v','dairy','ls'],
+['Milk',60,3.2,4.8,3.2,'glass',250,'v','dairy','bs'],
+['Sweet lassi',88,2.8,14,2,'glass',250,'v','dairy','s'],
+['Chai with sugar',60,1.7,8.7,2,'cup',150,'v','dairy','bs'],
+['Black coffee',2,0.1,0,0,'cup',150,'v','','bs'],
+['Coconut water',19,0.2,3.7,0.2,'glass',240,'v','','s'],
+['Boiled egg',155,13,1.1,11,'egg',50,'e','egg','bs'],
+['Omelette',160,11,1,12,'omelette',120,'e','egg','bd'],
+['Chicken curry',120,12,3,6.5,'bowl',200,'n','','ld'],
+['Grilled chicken breast',165,31,0,3.6,'serving',100,'n','','ld'],
+['Fish curry',110,11,2.5,6,'bowl',200,'n','fish','ld'],
+['Banana',89,1.1,23,0.3,'banana',118,'v','','bs'],
+['Apple',52,0.3,14,0.2,'apple',180,'v','','s'],
+['Orange',47,0.9,12,0.1,'orange',130,'v','','s'],
+['Papaya',43,0.5,11,0.3,'bowl',140,'v','','bs'],
+['Dates',277,1.8,75,0.2,'date',10,'v','','s'],
+['Almonds',579,21,22,50,'10 almonds',12,'v','nuts','s'],
+['Peanuts',567,26,16,49,'handful',30,'v','peanut','s'],
+['Peanut butter',590,25,20,50,'tbsp',16,'v','peanut','bs'],
+['Ghee',900,0,0,100,'tsp',5,'v','dairy','bld'],
+['Butter',717,0.9,0.1,81,'tsp',5,'v','dairy','b'],
+['Sweet potato',86,1.6,20,0.1,'potato',130,'v','','sl'],
+['Samosa',260,4,24,17,'samosa',100,'v','gluten','s'],
+['Vada pav',223,5.4,31,8.5,'vada pav',130,'v','gluten','s'],
+['Pav bhaji',133,3,18,5.3,'plate',300,'v','gluten,dairy','d'],
+['Chole bhature',180,5.2,23,7.6,'plate',250,'v','gluten','l'],
+['Instant noodles (dry)',500,11,71,20,'pack',70,'v','gluten','sd'],
+['Glucose biscuits',450,7.5,75,12.5,'4 biscuits',20,'v','gluten,dairy','s']
+];
+const FOODS=RAW.map((r,i)=>({id:'f'+i,name:r[0],kcal:r[1],p:r[2],c:r[3],f:r[4],unit:r[5],ug:r[6],diet:r[7],al:r[8]?r[8].split(','):[],tags:r[9]}));
+
+// topic, question, options, answer index, explanation
+const QUIZ=[
+['Nutrition','Which nutrient gives the most energy per gram?',['Protein','Carbohydrate','Fat','Fibre'],2,'Fat gives about 9 kcal per gram. Protein and carbohydrate give about 4 kcal per gram.'],
+['Nutrition','Roughly how many calories are in 1 gram of protein?',['1','4','7','9'],1,'Protein and carbs each give about 4 kcal per gram, which is how macros convert to calories.'],
+['Nutrition','A food has 120 kcal per 100 g. How many kcal are in a 150 g portion?',['150','180','200','120'],1,'120 x 150 / 100 = 180 kcal. Wellnest uses this same estimate for every food you log.'],
+['Nutrition','Which is a good plant source of protein?',['Dal and rajma','Plain sugar','Fruit juice','Black coffee'],0,'Pulses such as dal, rajma and chana give protein along with fibre.'],
+['Nutrition','What does dietary fibre help with?',['Digestion and feeling full','Making food taste salty','Raising blood sugar quickly','Replacing vitamins'],0,'Fibre from vegetables, fruit, pulses and whole grains supports digestion and helps you feel full.'],
+['Nutrition','What helps your body absorb iron from plant foods like spinach and lentils?',['Vitamin C such as lemon or amla','Tea with the meal','Skipping the meal','Extra salt'],0,'Vitamin C improves plant iron absorption. Tea and coffee with meals can reduce it.'],
+['Nutrition','The WHO advises adults to keep salt below about how much per day?',['2 g','5 g','12 g','20 g'],1,'Less than 5 g of salt a day, about a teaspoon. Pickles, papad and packaged snacks add up quickly.'],
+['Nutrition','Which cooking method adds the least extra fat?',['Deep frying','Steaming','Frying in butter','Roasting in ghee'],1,'Steamed foods such as idli and dhokla need little or no added oil.'],
+['Nutrition','Packaged foods are easiest to compare using which value?',['Per 100 g','Pack colour','Brand name','Pack size'],0,'Values per 100 g put different products on the same scale.'],
+['Nutrition','The WHO suggests keeping free sugars below what share of daily energy?',['10%','30%','50%','70%'],0,'Under 10% of total energy. Sweet drinks, mithai and sugary snacks count as free sugars.'],
+['Nutrition','Which snack has more protein per 100 g?',['Roasted chana','Glucose biscuits','Boiled rice','Jaggery'],0,'Roasted chana has about 20 g protein per 100 g, far more than the other options.'],
+['Nutrition','Why log meals instead of only guessing?',['You can spot patterns like low-protein days','It makes food healthier','It replaces exercise','It guarantees weight loss'],0,'A log shows patterns over time, so you can adjust small habits.'],
+['Hydration','Pale yellow urine usually suggests what?',['You are likely well hydrated','You need more salt','You are very dehydrated','You need more protein'],0,'Pale yellow is a rough sign of good hydration. Some vitamins and foods can change urine colour.'],
+['Hydration','Which of these count toward your fluids?',['Water only','Buttermilk and coconut water too','Nothing but water','Only fruit juice'],1,'Most drinks count. Water is best, and unsweetened chaas or nimbu pani help too.'],
+['Sleep','How much sleep do most adults need?',['4 to 5 hours','7 or more hours','10 to 12 hours','It does not matter'],1,'Most adults do best with 7 or more hours of sleep a night.'],
+['Sleep','Which habit helps you fall asleep more easily?',['A regular bedtime and wake time','Strong coffee at night','Bright screens in bed','A heavy meal at midnight'],0,'A steady schedule trains your body clock. Caffeine, late heavy meals and bright screens can delay sleep.'],
+['Movement','How much moderate activity does the WHO suggest for adults each week?',['At least 150 minutes','About 20 minutes','At least 600 minutes','None if you are busy'],0,'150 to 300 minutes of moderate activity a week, for example brisk walking.'],
+['Movement','Which is an example of moderate-intensity activity?',['Brisk walking','Lying down','Standing still','Reading'],0,'Brisk walking raises your heart rate and breathing, but you can still talk.'],
+['Movement','How often should adults do muscle-strengthening activity?',['Never','At least 2 days a week','Every hour','Once a year'],1,'Strength work on 2 or more days a week supports muscles, bones and balance. Bodyweight exercises count.'],
+['Movement','Long periods of sitting are best broken up by...',['Standing or walking for a few minutes regularly','Sitting more','Skipping breaks','Exercising only on weekends'],0,'Short movement breaks every 30 to 60 minutes help offset long sitting.'],
+['Prevention','Which habit most reduces your risk of lung disease and many cancers?',['Not using tobacco','Skipping breakfast','Drinking more tea','Sleeping in'],0,'Avoiding tobacco in every form is one of the most effective prevention steps.'],
+['Prevention','Why are routine vaccinations recommended?',['They protect against preventable infections','They replace healthy food','They cure every illness','They are only for adults'],0,'Vaccines train the immune system and protect you and the people around you. Follow the schedule from your doctor or local health centre.'],
+['Mental well-being','Which is a healthy way to handle stress?',['Talk to someone you trust or take a walk','Stay up worrying','Skip meals','Keep everything to yourself'],0,'Connection, movement and rest all help. Skipping sleep and meals tends to make stress worse.'],
+['Mental well-being','If low mood or anxiety lasts for weeks, a good next step is...',['Talk to a doctor or counsellor','Wait and say nothing','Stop all activity','Search online for a diagnosis'],0,'Long-lasting symptoms deserve professional support. In India you can call Tele-MANAS on 14416, free and 24 hours.'],
+['Mental well-being','Regular physical activity can also...',['Improve mood and sleep','Only change body weight','Always harm sleep','Have no effect on stress'],0,'Regular activity is linked with better mood, better sleep and lower stress.'],
+['Safety','In a medical emergency in India, what should you do first?',['Call 112 or 108','Post online','Wait until morning','Search for home remedies'],0,'112 is the national emergency number and 108 reaches an ambulance in most states.']
+];
+const LIB=[
+['Nutrition',['Build most plates around vegetables, dal or other pulses, and whole grains.','Spread protein across the day instead of one big meal.','Read packaged-food labels per 100 g and watch added sugar, salt and fat.','Steaming, grilling and pressure cooking use less oil than deep frying.']],
+['Hydration',['Sip water through the day. Thirst and pale yellow urine are simple cues.','Chaas, coconut water and nimbu pani count, ideally without much sugar.','Drink more in hot weather and when you exercise.']],
+['Sleep',['Keep a regular bedtime and wake time, even on weekends.','Most adults need 7 or more hours.','Dim lights and put screens away before bed. Avoid caffeine late in the day.']],
+['Movement',['Aim for about 150 minutes of moderate activity a week, such as brisk walking.','Add muscle-strengthening on 2 or more days. Bodyweight exercises count.','Stand up and move for a few minutes every 30 to 60 minutes of sitting.','Start small and build up. A 10 minute walk after meals is a good habit.']],
+['Prevention',['Keep vaccinations up to date as advised by your doctor.','Wash hands with soap before eating and after using the toilet.','Avoid tobacco and limit alcohol.','Get regular check-ups and screenings suited to your age.']],
+['Mental well-being',['Keep a routine for sleep, meals and movement.','Stay connected with friends and family and take regular breaks from screens.','Talk to someone you trust when things feel heavy.','If low mood or anxiety lasts for weeks, speak to a doctor or counsellor. Tele-MANAS (14416) is free and open 24 hours in India.']]
+];
+
+/* ================= STATE ================= */
+const KEY='wellnest.v1';
+function defaults(){return{
+  profile:{name:'',diet:'veg',allergens:[],hidden:[]},
+  goals:{kcal:2000,p:75,c:250,f:60,water:8,sleep:8,act:30},
+  goalsSet:false,log:{},habits:{},quiz:{},custom:[],focus:'all'};}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&s.goals){const d=defaults();for(const k in s){if(typeof d[k]==='object'&&!Array.isArray(d[k])&&s[k])d[k]=Object.assign(d[k],s[k]);else d[k]=s[k];}return d;}
+  }catch(e){}
+  return defaults();
+}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.prototype.slice.call(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r0=n=>Math.round(n);
+const z=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+const todayStr=()=>dstr(new Date());
+const parse=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return dstr(d);};
+const defaultMeal=()=>{const h=new Date().getHours();return h<11?'breakfast':h<15?'lunch':h<19?'snacks':'dinner';};
+const entries=d=>state.log[d]||[];
+const habit=d=>state.habits[d]||{water:0,sleep:0,act:0};
+function totals(d){const t={kcal:0,p:0,c:0,f:0};entries(d).forEach(e=>{t.kcal+=e.kcal;t.p+=e.p;t.c+=e.c;t.f+=e.f;});return t;}
+let toastTimer;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300);}
+function allFoods(){return FOODS.concat(state.custom);}
+function foodById(id){return allFoods().filter(x=>x.id===id)[0];}
+function dietOk(f){const d=state.profile.diet;return d==='any'||(d==='egg'&&f.diet!=='n')||(d==='veg'&&f.diet==='v');}
+function alOk(f){return !f.al.some(a=>state.profile.allergens.indexOf(a)>-1);}
+function allowed(f){return dietOk(f)&&alOk(f)&&state.profile.hidden.indexOf(f.id)<0;}
+function alText(f){return f.al.length?'Contains '+f.al.map(a=>(ALLERGENS.filter(x=>x[0]===a)[0]||[a,a])[1].toLowerCase()).join(', '):'';}
+function portionText(f,g){
+  const k=g/f.ug;
+  if(Math.abs(k-Math.round(k*2)/2)<0.01&&k>0){const kk=Math.round(k*2)/2;return (kk===0.5?'half':kk)+' '+(kk===1||kk===0.5?f.unit:f.unit+(/s$|[0-9]$/.test(f.unit)?'':'s'))+' ('+r0(g)+' g)';}
+  return r0(g)+' g';
+}
+function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return h>>>0;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function dayQuiz(d){const r=rng(hash(d)),idx=QUIZ.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=idx[i];idx[i]=idx[j];idx[j]=t;}return idx.slice(0,5).map(i=>QUIZ[i]);}
+function streak(test){let d=todayStr();if(!test(d))d=shift(d,-1);let n=0;while(test(d)){n++;d=shift(d,-1);}return n;}
+const quizStreak=()=>streak(d=>!!state.quiz[d]);
+const logStreak=()=>streak(d=>entries(d).length>0);
+
+let view=todayStr();
+let sugMeal=defaultMeal();
+
+/* ================= TABS ================= */
+function showTab(name){
+  ['today','learn','track','me'].forEach(t=>{$('#tab-'+t).hidden=(t!==name);});
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===name?'true':'false'));
+  if(name==='today')renderToday();
+  if(name==='learn')renderLearn();
+  if(name==='track')renderTrack();
+  if(name==='me')renderMe();
+  window.scrollTo(0,0);
+}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+
+/* ================= TODAY ================= */
+function dateLabel(d){
+  const t=todayStr();
+  if(d===t)return 'Today';
+  if(d===shift(t,-1))return 'Yesterday';
+  if(d===shift(t,1))return 'Tomorrow';
+  return parse(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+}
+function renderToday(){
+  const g=state.goals,t=totals(view);
+  $('#dateLabel').textContent=dateLabel(view);
+  $('#datePick').value=view;
+  $('#toToday').style.display=view===todayStr()?'none':'';
+  const nm=state.profile.name.trim();
+  const _gh=new Date().getHours(),_gt=_gh<12?'Good morning':_gh<17?'Good afternoon':'Good evening';$('#greet').textContent=nm?(_gt+', '+nm+'! Here’s how your day is going.'):(_gt+'! Log what you eat and see how it stacks up against your targets.');demoBar();
+  $('#goalNote').innerHTML=state.goalsSet?'':'<div class="note"><span>You are using starter targets ('+g.kcal+' kcal). Set your own so the suggestions fit you.</span><button id="noteBtn">Set targets</button></div>';
+  const nb=$('#noteBtn');if(nb)nb.addEventListener('click',()=>showTab('me'));
+
+  const C=527.8,left=g.kcal-t.kcal,pct=g.kcal>0?t.kcal/g.kcal:0;
+  $('#ringBar').style.strokeDashoffset=(C*(1-Math.min(pct,1))).toFixed(1);
+  $('#ring').classList.toggle('over',left<0);
+  $('#ringBig').textContent=Math.abs(r0(left)).toLocaleString();
+  $('#ringSub').textContent=left<0?'kcal over':'kcal left';
+  $('#ringSmall').textContent=r0(t.kcal).toLocaleString()+' of '+g.kcal.toLocaleString()+' eaten';
+
+  const defs=[['p','Protein','#1F7A5C'],['c','Carbs','#E0A100'],['f','Fat','#4F8FA3']];
+  $('#macros').innerHTML=defs.map(m=>{
+    const v=t[m[0]],goal=g[m[0]],w=goal>0?Math.min(100,v/goal*100):0;
+    return '<div class="macro'+(goal>0&&v>goal*1.05?' over':'')+'"><div class="lab">'+m[1]+'<span>'+r0(v)+' / '+goal+' g</span></div><div class="rail"><div class="fill" style="width:'+w.toFixed(1)+'%;background:'+m[2]+'"></div></div></div>';
+  }).join('');
+
+  renderMeals();renderSuggest();renderHabits();renderQTile();
+}
+function renderMeals(){
+  const list=entries(view);
+  $('#meals').innerHTML=MEALS.map(m=>{
+    const items=list.filter(e=>e.meal===m[0]);
+    const sub=items.reduce((s,e)=>s+e.kcal,0);
+    const rows=items.length?'<ul>'+items.map(e=>
+      '<li><div class="nm"><b>'+esc(e.name)+'</b><small>'+r0(e.g)+' g. Protein '+r0(e.p)+' g, carbs '+r0(e.c)+' g, fat '+r0(e.f)+' g</small></div><span class="k">'+r0(e.kcal)+'</span><button class="x" data-del="'+e.id+'" aria-label="Remove '+esc(e.name)+'">&times;</button></li>'
+    ).join('')+'</ul>':'<div class="empty">Nothing logged yet.</div>';
+    return '<div class="meal"><header><h3>'+m[1]+'</h3><span class="sub">'+(items.length?r0(sub)+' kcal':'')+'</span></header>'+rows+'<button class="add" data-add="'+m[0]+'">Log food for '+m[1].toLowerCase()+'</button></div>';
+  }).join('');
+}
+$('#meals').addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){openAdd(a.dataset.add);return;}
+  const d=e.target.closest('[data-del]');
+  if(d){state.log[view]=entries(view).filter(x=>x.id!==d.dataset.del);if(!state.log[view].length)delete state.log[view];save();renderToday();toast('Removed');}
+});
+function logFood(food,g,meal){
+  const k=g/100;
+  (state.log[view]||(state.log[view]=[])).push({id:'e'+Date.now()+Math.floor(Math.random()*1000),name:food.name,g:g,kcal:food.kcal*k,p:food.p*k,c:food.c*k,f:food.f*k,meal:meal});
+  save();
+}
+
+/* ---- macro-gap suggestions: gaps, filter, rank portions, explain ---- */
+function suggestions(){
+  const g=state.goals,t=totals(view);
+  const rem={kcal:g.kcal-t.kcal,p:g.p-t.p,c:g.c-t.c,f:g.f-t.f};
+  const needs={p:Math.max(rem.p,0),c:Math.max(rem.c,0),f:Math.max(rem.f,0)};
+  const keys=['p','c','f'];
+  const gapSum=keys.reduce((s,m)=>s+(g[m]>0?needs[m]/g[m]:0),0);
+  const w={};
+  keys.forEach(m=>{w[m]=state.focus==='all'?(gapSum?((g[m]>0?needs[m]/g[m]:0)/gapSum):0.33):(state.focus===m?1:0.1);});
+  const eaten={};entries(view).forEach(e=>{eaten[e.name]=1;});
+  const out=[];
+  allFoods().filter(allowed).forEach(food=>{
+    let best=null;
+    [0.5,1,1.5,2].forEach(mult=>{
+      const grams=food.ug*mult,k=grams/100;
+      const x={kcal:food.kcal*k,p:food.p*k,c:food.c*k,f:food.f*k};
+      if(x.kcal<15||x.kcal>rem.kcal+20)return;
+      let s=0,top=null,tv=0;
+      keys.forEach(m=>{
+        const cover=needs[m]>0?Math.min(x[m],needs[m])/needs[m]:0;
+        const over=g[m]>0?Math.max(0,x[m]-needs[m])/g[m]:0;
+        const contrib=w[m]*cover;
+        s+=contrib-0.4*over*(m==='f'?1.2:0.8);
+        if(contrib>tv){tv=contrib;top=m;}
+      });
+      if(food.tags.indexOf(MEALCODE[sugMeal])>-1)s+=0.04;
+      if(eaten[food.name])s-=0.08;
+      s-=0.15*Math.max(0,x.kcal-rem.kcal*0.6)/Math.max(rem.kcal,1);
+      if(tv<0.03)return;
+      if(!best||s>best.s)best={food:food,grams:grams,x:x,s:s,top:top};
+    });
+    if(best)out.push(best);
+  });
+  out.sort((a,b)=>b.s-a.s);
+  return{rem:rem,needs:needs,list:out.slice(0,5)};
+}
+function renderSuggest(){
+  const sg=suggestions(),rem=sg.rem,g=state.goals,t=totals(view);
+  const rows=[['Calories','kcal',t.kcal,g.kcal],['Protein','g',t.p,g.p],['Carbs','g',t.c,g.c],['Fat','g',t.f,g.f]].map(r=>{
+    const diff=r[3]-r[2],tol=Math.max(r[1]==='kcal'?50:2,r[3]*0.05);
+    const txt=Math.abs(diff)<=tol?'On target':('About '+r0(Math.abs(diff))+' '+r[1]+(diff>0?' under':' over'));
+    return '<div class="gaprow"><div class="t"><span><b>'+r[0]+'</b> '+r0(r[2])+' of '+r[3]+' '+r[1]+'</span><em'+(diff<-tol?' class="o"':'')+'>'+txt+'</em></div><div class="r"><i style="width:'+Math.min(100,r[3]>0?r[2]/r[3]*100:0).toFixed(0)+'%"></i></div></div>';
+  }).join('');
+  let html='<span class="eyebrow">Macro-gap suggestions</span><h2>What to eat next</h2>';
+  html+='<div class="gap"><span class="eyebrow">Target minus logged</span>'+rows+'</div>';
+  if(rem.kcal<60){
+    html+='<p class="done">You have reached your calorie target for this day. Water and a short walk are good ways to finish.</p>';
+  }else{
+    html+='<div class="chips" role="group" aria-label="Focus">'+[['all','Balanced'],['p','Protein'],['c','Carbs'],['f','Fat']].map(c=>'<button data-focus="'+c[0]+'" aria-pressed="'+(state.focus===c[0])+'">'+c[1]+'</button>').join('')+'</div>';
+    html+='<p class="lead">Add to <select id="sugMeal" aria-label="Add suggestions to" style="background:#1F4F49;color:#fff;border:1px solid #4A7066;border-radius:4px;padding:3px 6px">'+MEALS.map(m=>'<option value="'+m[0]+'"'+(m[0]===sugMeal?' selected':'')+'>'+m[1]+'</option>').join('')+'</select></p>';
+    if(sg.list.length){
+      html+='<ul class="sug">'+sg.list.map(o=>{
+        const need=sg.needs[o.top];
+        const why=o.top?'Closes '+r0(Math.min(o.x[o.top],need))+' of your '+r0(need)+' g '+MN[o.top]+' gap':'';
+        return '<li><div class="top"><div class="nm"><b>'+esc(o.food.name)+', '+esc(portionText(o.food,o.grams))+'</b><small class="why">'+why+'</small><small>'+r0(o.x.kcal)+' kcal. Protein '+r0(o.x.p)+' g, carbs '+r0(o.x.c)+' g, fat '+r0(o.x.f)+' g</small></div><div class="acts"><button class="a" data-sug="'+o.food.id+'" data-g="'+o.grams+'" aria-label="Add '+esc(o.food.name)+' to '+MEALNAME[sugMeal].toLowerCase()+'">Add</button><button class="h" data-hide="'+o.food.id+'" aria-label="Hide '+esc(o.food.name)+' from suggestions">Not available</button></div></div></li>';
+      }).join('')+'</ul>';
+    }else{
+      html+='<p class="done">No food in the list fits what is left. Try another focus or log your own food.</p>';
+    }
+  }
+  html+='<details><summary>How these are chosen</summary><ol><li>Calculate gaps: target minus logged amount.</li><li>Filter foods by your diet, exclusions and availability.</li><li>Rank portions that close the gaps while limiting overshoot.</li><li>Explain each option with its estimated macros and calories.</li></ol><p>Rules only, so the result is predictable. Suggestions are ideas, not medical advice.</p></details>';
+  $('#suggest').innerHTML=html;
+}
+$('#suggest').addEventListener('click',e=>{
+  const f=e.target.closest('[data-focus]');
+  if(f){state.focus=f.dataset.focus;save();renderSuggest();return;}
+  const s=e.target.closest('[data-sug]');
+  if(s){const food=foodById(s.dataset.sug);if(food){logFood(food,+s.dataset.g,sugMeal);renderToday();toast('Added '+food.name+' to '+MEALNAME[sugMeal].toLowerCase());}return;}
+  const h=e.target.closest('[data-hide]');
+  if(h){const id=h.dataset.hide;if(state.profile.hidden.indexOf(id)<0)state.profile.hidden.push(id);save();renderSuggest();toast('Hidden from suggestions. Manage this in Profile.');}
+});
+$('#suggest').addEventListener('change',e=>{if(e.target.id==='sugMeal'){sugMeal=e.target.value;renderSuggest();}});
+
+/* ---- habits ---- */
+function renderHabits(){
+  const h=habit(view),g=state.goals;
+  let cups='';for(let i=0;i<g.water;i++)cups+='<button data-cup="'+i+'" aria-pressed="'+(i<h.water)+'" aria-label="Glass '+(i+1)+'"></button>';
+  $('#habits').innerHTML='<span class="eyebrow">Daily habits</span><h2>Water, sleep, activity</h2>'+
+    '<div class="habit"><div><b>Water</b><small>'+h.water+' of '+g.water+' glasses</small></div><span></span><div class="cups">'+cups+'</div></div>'+
+    '<div class="habit"><div><b>Sleep</b><small>Goal '+g.sleep+' hours</small></div><div><label class="sr" for="hSleep">Hours slept</label><input id="hSleep" type="number" min="0" max="16" step="0.5" value="'+(h.sleep||'')+'" placeholder="0"> h</div></div>'+
+    '<div class="habit"><div><b>Activity</b><small>Goal '+g.act+' minutes</small></div><div><label class="sr" for="hAct">Minutes active</label><input id="hAct" type="number" min="0" max="600" step="5" value="'+(h.act||'')+'" placeholder="0"><button class="mini" id="actPlus" aria-label="Add 10 minutes">+10</button></div></div>';
+}
+function setHabit(k,v){const h=Object.assign({water:0,sleep:0,act:0},state.habits[view]);h[k]=v;state.habits[view]=h;save();}
+$('#habits').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cup]');
+  if(b){const i=+b.dataset.cup,n=habit(view).water;setHabit('water',n===i+1?i:i+1);renderHabits();return;}
+  if(e.target.id==='actPlus'){setHabit('act',(habit(view).act||0)+10);renderHabits();}
+});
+$('#habits').addEventListener('change',e=>{
+  const v=Math.max(0,parseFloat(e.target.value)||0);
+  if(e.target.id==='hSleep'){setHabit('sleep',Math.min(v,16));renderHabits();}
+  if(e.target.id==='hAct'){setHabit('act',Math.min(v,600));renderHabits();}
+});
+
+/* ---- quiz tile ---- */
+function renderQTile(){
+  const done=state.quiz[todayStr()],qs=quizStreak();
+  $('#qtile').innerHTML='<span class="eyebrow">Daily quiz</span><h2>'+(done?'Done for today':'Five quick questions')+'</h2><p class="hint" style="margin-bottom:10px">'+(done?'You scored '+done.score+' out of '+done.total+'.':'Short explanations after every answer. About two minutes.')+'</p><p><span class="badge">Quiz streak '+qs+' day'+(qs===1?'':'s')+'</span> <span class="badge" style="background:var(--lime)">Logging streak '+logStreak()+'</span></p><button class="btn" id="goQuiz">'+(done?'Review answers':'Start quiz')+'</button>';
+}
+$('#qtile').addEventListener('click',e=>{if(e.target.id==='goQuiz')showTab('learn');});
+
+/* ---- date nav ---- */
+$('#prev').addEventListener('click',()=>{view=shift(view,-1);renderToday();});
+$('#next').addEventListener('click',()=>{view=shift(view,1);renderToday();});
+$('#toToday').addEventListener('click',()=>{view=todayStr();renderToday();});
+$('#datePick').addEventListener('change',e=>{if(e.target.value){view=e.target.value;renderToday();}});
+
+/* ================= ADD FOOD DIALOG ================= */
+const dlg=$('#addDlg');
+let pick=null,grams=100,dlgMeal='breakfast';
+$('#dMeal').innerHTML=MEALS.map(m=>'<option value="'+m[0]+'">'+m[1]+'</option>').join('');
+$('#cuAl').innerHTML=ALLERGENS.map(a=>'<button type="button" data-cual="'+a[0]+'" aria-pressed="false">'+a[1]+'</button>').join('');
+$('#cuAl').addEventListener('click',e=>{const b=e.target.closest('[data-cual]');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+function dtab(n){
+  $$('[data-dtab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.dtab===n?'true':'false'));
+  $('#dSearch').hidden=n!=='search';$('#dCustom').hidden=n!=='custom';$('#dFoot').hidden=n!=='search';
+}
+$$('[data-dtab]').forEach(b=>b.addEventListener('click',()=>dtab(b.dataset.dtab)));
+function openAdd(meal){
+  dlgMeal=meal;$('#dMeal').value=meal;pick=null;$('#q').value='';$('#showAll').checked=false;
+  dtab('search');renderResults();updatePick();
+  dlg.showModal();$('#q').focus();
+}
+function renderResults(){
+  const q=$('#q').value.trim().toLowerCase(),showAll=$('#showAll').checked;
+  let list=allFoods().filter(x=>(showAll||(dietOk(x)&&alOk(x)))&&(!q||x.name.toLowerCase().indexOf(q)>-1));
+  list.sort((a,b)=>{
+    if(!!a.custom!==!!b.custom)return a.custom?-1:1;
+    const as=q&&a.name.toLowerCase().indexOf(q)===0?0:1,bs=q&&b.name.toLowerCase().indexOf(q)===0?0:1;
+    return as-bs||a.name.localeCompare(b.name);
+  });
+  list=list.slice(0,60);
+  $('#results').innerHTML=list.length?list.map(x=>{
+    const a=alText(x);
+    return '<li><button data-pick="'+x.id+'" aria-pressed="'+(!!pick&&pick.id===x.id)+'"><span>'+esc(x.name)+(x.custom?' (yours)':'')+'<small>Per 100 g: protein '+x.p+' g, carbs '+x.c+' g, fat '+x.f+' g'+(a?' <span class="al">. '+esc(a)+'</span>':'')+'</small></span><span class="kc">'+r0(x.kcal)+'<small> kcal /100 g</small></span></button></li>';
+  }).join(''):'<li style="padding:12px 4px;color:var(--muted)">No match. Use "Add your own" to create it.</li>';
+}
+function updatePick(){
+  const box=$('#pickBox');
+  if(!pick){box.innerHTML='<span class="hint" style="margin:0">Pick a food, then choose a portion.</span>';$('#dAdd').disabled=true;return;}
+  const k=grams/100,kc=pick.kcal*k;
+  const chips=[0.5,1,2,3].map(m=>'<button class="u" data-unit="'+m+'">'+(m===0.5?'half':m)+' '+esc(pick.unit)+' ('+r0(pick.ug*m)+' g)</button>').join('');
+  box.innerHTML='<div class="eyebrow" style="margin-bottom:6px">2. Choose a portion</div><div class="portion"><label class="sr" for="gIn">Grams</label><input id="gIn" type="number" min="1" step="5" value="'+r0(grams)+'"><span>grams</span>'+chips+'</div>'+
+    '<div class="est"><b>'+r0(kc)+' kcal</b>'+pick.kcal+' kcal per 100 g &times; '+r0(grams)+' g &divide; 100. Protein '+r0(pick.p*k)+' g, carbs '+r0(pick.c*k)+' g, fat '+r0(pick.f*k)+' g. Portion and recipe variation matter.'+(alText(pick)?'<br><span style="color:var(--over)">'+esc(alText(pick))+'. Check the label.</span>':'')+'</div>';
+  $('#dAdd').disabled=!(grams>0);
+}
+$('#q').addEventListener('input',renderResults);
+$('#showAll').addEventListener('change',renderResults);
+$('#results').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pick]');if(!b)return;
+  pick=foodById(b.dataset.pick);grams=pick.ug;renderResults();updatePick();
+});
+$('#pickBox').addEventListener('click',e=>{const u=e.target.closest('[data-unit]');if(u){grams=pick.ug*(+u.dataset.unit);updatePick();}});
+$('#pickBox').addEventListener('input',e=>{
+  if(e.target.id==='gIn'){
+    grams=Math.max(0,parseFloat(e.target.value)||0);
+    const k=grams/100,est=$('#pickBox .est');
+    if(est)est.firstChild.textContent=r0(pick.kcal*k)+' kcal';
+    $('#dAdd').disabled=!(grams>0);
+  }
+});
+$('#pickBox').addEventListener('change',e=>{if(e.target.id==='gIn')updatePick();});
+$('#dMeal').addEventListener('change',e=>{dlgMeal=e.target.value;});
+$('#dAdd').addEventListener('click',()=>{
+  if(!pick||!(grams>0))return;
+  logFood(pick,grams,dlgMeal);dlg.close();renderToday();toast('Added '+pick.name+' to '+MEALNAME[dlgMeal].toLowerCase());
+});
+$('#dClose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+$('#customForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0;};
+  const name=$('#cuName').value.trim();if(!name)return;
+  const food={id:'c'+Date.now(),name:name,kcal:num('#cuK'),p:num('#cuP'),c:num('#cuC'),f:num('#cuF'),unit:$('#cuU').value.trim()||'portion',ug:Math.max(1,num('#cuG')||100),diet:$('#cuD').value,al:$$('#cuAl [aria-pressed="true"]').map(b=>b.dataset.cual),tags:'blsd',custom:true};
+  state.custom.push(food);save();
+  $('#customForm').reset();$$('#cuAl button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  pick=food;grams=food.ug;$('#q').value='';dtab('search');renderResults();updatePick();toast('Saved. Choose a portion and add it.');
+});
+
+/* ================= LEARN ================= */
+let qz={i:0,score:0,answers:[],chosen:null};
+function renderLearn(){renderQuiz();renderLibrary();}
+function renderQuiz(){
+  const d=todayStr(),qs=dayQuiz(d),done=state.quiz[d],box=$('#quizBox');
+  if(done){
+    box.innerHTML='<span class="eyebrow">Daily quiz complete</span><div class="result"><h2>'+done.score+' out of '+done.total+'</h2></div><p>Quiz streak: <b>'+quizStreak()+' day'+(quizStreak()===1?'':'s')+'</b>. A new quiz arrives tomorrow.</p><ul class="review">'+qs.map((q,i)=>'<li><b>'+(i+1)+'. '+esc(q[1])+'</b><small>'+(done.answers[i]===q[3]?'Correct. ':'Answer: ')+esc(q[2][q[3]])+'. '+esc(q[4])+'</small></li>').join('')+'</ul>';
+    return;
+  }
+  const q=qs[qz.i],L='ABCD';
+  let html='<div class="qmeta"><span class="eyebrow">Quick pulse. '+esc(q[0])+'</span><span>Question '+(qz.i+1)+' of 5</span></div><h2>'+esc(q[1])+'</h2><div class="opts">'+
+    q[2].map((o,i)=>{
+      let cls='opt';if(qz.chosen!==null){if(i===q[3])cls+=' right';else if(i===qz.chosen)cls+=' wrong';}
+      return '<button class="'+cls+'" data-opt="'+i+'"'+(qz.chosen!==null?' disabled':'')+'><span class="L">'+L[i]+'</span><span>'+esc(o)+'</span></button>';
+    }).join('')+'</div>';
+  if(qz.chosen!==null){
+    html+='<div class="explain"><b>'+(qz.chosen===q[3]?'Correct. ':'Not quite. ')+'</b>'+esc(q[4])+'</div><div class="row"><button class="btn alt" id="qNext">'+(qz.i===4?'See my score':'Next question')+'</button></div>';
+  }
+  box.innerHTML=html;
+}
+$('#quizBox').addEventListener('click',e=>{
+  const o=e.target.closest('[data-opt]');
+  if(o&&qz.chosen===null){
+    const q=dayQuiz(todayStr())[qz.i],i=+o.dataset.opt;
+    qz.chosen=i;qz.answers.push(i);if(i===q[3])qz.score++;renderQuiz();return;
+  }
+  if(e.target.id==='qNext'){
+    if(qz.i===4){state.quiz[todayStr()]={score:qz.score,total:5,answers:qz.answers.slice()};save();qz={i:0,score:0,answers:[],chosen:null};renderQuiz();}
+    else{qz.i++;qz.chosen=null;renderQuiz();}
+  }
+});
+function renderLibrary(){
+  $('#library').innerHTML=LIB.map(s=>'<details><summary>'+esc(s[0])+'</summary><ul>'+s[1].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>').join('');
+}
+
+/* ================= TRACK ================= */
+let metric='kcal';
+const METRICS={
+  kcal:{label:'Calories',unit:'kcal',get:d=>totals(d).kcal,goal:()=>state.goals.kcal},
+  p:{label:'Protein',unit:'g',get:d=>totals(d).p,goal:()=>state.goals.p},
+  water:{label:'Water',unit:'glasses',get:d=>habit(d).water,goal:()=>state.goals.water},
+  sleep:{label:'Sleep',unit:'hours',get:d=>habit(d).sleep,goal:()=>state.goals.sleep},
+  act:{label:'Activity',unit:'minutes',get:d=>habit(d).act,goal:()=>state.goals.act}
+};
+function renderTrack(){
+  const days=[];for(let i=6;i>=0;i--)days.push(shift(todayStr(),-i));
+  const logged=days.filter(d=>entries(d).length>0);
+  const avgK=logged.length?logged.reduce((s,d)=>s+totals(d).kcal,0)/logged.length:0;
+  const quizDays=Object.keys(state.quiz),qAvg=quizDays.length?quizDays.reduce((s,d)=>s+state.quiz[d].score,0)/quizDays.length:0;
+  $('#trackStats').innerHTML=
+    '<div class="stat"><b>'+logged.length+' of 7</b><span>days logged this week</span></div>'+
+    '<div class="stat"><b>'+r0(avgK).toLocaleString()+'</b><span>average kcal on logged days</span></div>'+
+    '<div class="stat"><b>'+quizStreak()+' day'+(quizStreak()===1?'':'s')+'</b><span>quiz streak</span></div>'+
+    '<div class="stat"><b>'+(quizDays.length?qAvg.toFixed(1)+' / 5':'None yet')+'</b><span>average quiz score</span></div>';
+  $('#trendChips').innerHTML=Object.keys(METRICS).map(k=>'<button data-metric="'+k+'" aria-pressed="'+(metric===k)+'" style="border:1.5px solid var(--teal);background:'+(metric===k?'var(--teal)':'transparent')+';color:'+(metric===k?'#fff':'inherit')+';border-radius:4px;padding:5px 12px">'+METRICS[k].label+'</button>').join('');
+  $('#trendTitle').textContent=METRICS[metric].label+' this week';
+  $('#trendChart').innerHTML=chart(days,METRICS[metric]);
+  const rows=[];for(let i=0;i<14;i++)rows.push(shift(todayStr(),-i));
+  $('#hist').innerHTML='<thead><tr><th>Day</th><th>kcal</th><th>P / C / F (g)</th><th>Water</th><th>Sleep</th><th>Active</th><th>Quiz</th><th></th></tr></thead><tbody>'+rows.map(d=>{
+    const t=totals(d),h=habit(d),q=state.quiz[d],has=entries(d).length>0;
+    return '<tr><td>'+esc(dateLabel(d))+'</td><td>'+(has?r0(t.kcal):'-')+'</td><td>'+(has?r0(t.p)+' / '+r0(t.c)+' / '+r0(t.f):'-')+'</td><td>'+(h.water||'-')+'</td><td>'+(h.sleep?h.sleep+' h':'-')+'</td><td>'+(h.act?h.act+' min':'-')+'</td><td>'+(q?q.score+'/'+q.total:'-')+'</td><td><button data-open="'+d+'">Open</button></td></tr>';
+  }).join('')+'</tbody>';
+}
+function chart(days,M){
+  const goal=M.goal(),vals=days.map(M.get),W=640,H=250,top=22,bot=30,ch=H-top-bot,bw=52,gap=(W-bw*7)/8;
+  const maxV=Math.max.apply(null,[goal*1.3].concat(vals,[1])),y=v=>top+ch-(v/maxV)*ch;
+  const fmt=v=>M.unit==='hours'?(Math.round(v*10)/10):r0(v);
+  let s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+M.label+' for the last 7 days">';
+  days.forEach((d,i)=>{
+    const xx=gap+i*(bw+gap),v=vals[i];
+    const col=v<=0?'':(M.label==='Calories'?(v>goal*1.1?'#C2351F':v>=goal*0.9?'#1F7A5C':'#9CC4B8'):(v>=goal?'#1F7A5C':'#9CC4B8'));
+    if(v>0){
+      s+='<rect x="'+xx+'" y="'+y(v).toFixed(1)+'" width="'+bw+'" height="'+(top+ch-y(v)).toFixed(1)+'" fill="'+col+'"/><text x="'+(xx+bw/2)+'" y="'+(y(v)-6).toFixed(1)+'" text-anchor="middle">'+fmt(v)+'</text>';
+    }else s+='<rect x="'+xx+'" y="'+(top+ch-3)+'" width="'+bw+'" height="3" fill="#DAD9C6"/>';
+    s+='<text x="'+(xx+bw/2)+'" y="'+(H-9)+'" text-anchor="middle">'+parse(d).toLocaleDateString(undefined,{weekday:'short'})+'</text>';
+  });
+  s+='<line x1="0" x2="'+W+'" y1="'+y(goal).toFixed(1)+'" y2="'+y(goal).toFixed(1)+'" stroke="#143A36" stroke-width="1.5" stroke-dasharray="6 5"/><text x="'+(W-2)+'" y="'+(y(goal)-6).toFixed(1)+'" text-anchor="end" style="fill:#143A36;font-weight:700">Goal '+goal+' '+M.unit+'</text></svg>';
+  return s;
+}
+$('#trendChips').addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(b){metric=b.dataset.metric;renderTrack();}});
+$('#hist').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){view=b.dataset.open;showTab('today');}});
+
+/* ================= PROFILE ================= */
+function renderMe(){
+  const p=state.profile,g=state.goals;
+  $('#pName').value=p.name;$('#pDiet').value=p.diet;
+  $('#pAllergens').innerHTML=ALLERGENS.map(a=>'<button data-al="'+a[0]+'" aria-pressed="'+(p.allergens.indexOf(a[0])>-1)+'">'+a[1]+'</button>').join('');
+  renderHidden();
+  $('#gKcal').value=g.kcal;$('#gP').value=g.p;$('#gC').value=g.c;$('#gF').value=g.f;$('#gW').value=g.water;$('#gS').value=g.sleep;$('#gA').value=g.act;
+  macroCheck();
+}
+function renderHidden(){
+  const ids=state.profile.hidden.map(foodById).filter(Boolean);
+  $('#hiddenWrap').innerHTML=ids.length?'<label style="font-weight:700;font-size:14.5px">Hidden from suggestions (not available to me)</label><ul class="hiddenlist">'+ids.map(f=>'<li><span>'+esc(f.name)+'</span><button data-show="'+f.id+'" aria-label="Show '+esc(f.name)+' again">Show again</button></li>').join('')+'</ul>':'';
+}
+$('#hiddenWrap').addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b){state.profile.hidden=state.profile.hidden.filter(x=>x!==b.dataset.show);save();renderHidden();}});
+$('#pName').addEventListener('change',e=>{state.profile.name=e.target.value.trim();save();});
+$('#pDiet').addEventListener('change',e=>{state.profile.diet=e.target.value;save();toast('Preference saved');});
+$('#pAllergens').addEventListener('click',e=>{
+  const b=e.target.closest('[data-al]');if(!b)return;
+  const a=b.dataset.al,i=state.profile.allergens.indexOf(a);
+  if(i>-1)state.profile.allergens.splice(i,1);else state.profile.allergens.push(a);
+  b.setAttribute('aria-pressed',i<0?'true':'false');save();
+});
+function macroCheck(){
+  const k=+$('#gKcal').value||0,p=+$('#gP').value||0,c=+$('#gC').value||0,f=+$('#gF').value||0,m=p*4+c*4+f*9,el=$('#macroCheck');
+  if(!k){el.textContent='';return;}
+  const diff=m-k;el.classList.toggle('warn',Math.abs(diff)>k*0.1);
+  el.textContent='Your macros add up to '+r0(m)+' kcal. '+(Math.abs(diff)<=k*0.1?'That matches your calorie target.':(diff>0?'That is '+r0(diff)+' kcal above your calorie target.':'That is '+r0(-diff)+' kcal below your calorie target.'));
+}
+['#gKcal','#gP','#gC','#gF'].forEach(s=>$(s).addEventListener('input',macroCheck));
+$('#saveGoals').addEventListener('click',()=>{
+  const v=id=>+$(id).value;
+  const k=Math.round(v('#gKcal')),p=Math.round(v('#gP')),c=Math.round(v('#gC')),f=Math.round(v('#gF')),w=Math.round(v('#gW')),s=v('#gS'),a=Math.round(v('#gA'));
+  if(!(k>=800)||p<0||c<0||f<0||!(w>=1)||!(s>0)||a<0){toast('Check your numbers. Calories must be at least 800.');return;}
+  state.goals={kcal:k,p:p,c:c,f:f,water:Math.min(w,20),sleep:s,act:a};
+  state.goalsSet=true;save();toast('Targets saved');showTab('today');
+});
+let calc=null;
+$('#calcBtn').addEventListener('click',()=>{
+  const age=+$('#cAge').value,h=+$('#cH').value,w=+$('#cW').value,out=$('#calcOut');
+  if(!(age>0&&h>0&&w>0)){out.className='calc-out show';out.textContent='Fill in age, height and weight first.';return;}
+  const bmr=10*w+6.25*h-5*age+($('#cSex').value==='m'?5:-161),tdee=bmr*(+$('#cAct').value),aim=$('#cAim').value;
+  let kcal=aim==='lose'?tdee-400:aim==='gain'?tdee+300:tdee;
+  kcal=Math.max(1200,Math.round(kcal/10)*10);
+  const p=Math.round(w*(aim==='keep'?1.5:1.8)/5)*5,f=Math.round(kcal*0.25/9/5)*5,c=Math.max(0,Math.round((kcal-p*4-f*9)/4/5)*5);
+  calc={kcal:kcal,p:p,c:c,f:f};
+  out.className='calc-out show';
+  out.innerHTML='<b>'+kcal+' kcal a day</b>, with about '+p+' g protein, '+c+' g carbs and '+f+' g fat.<div class="row" style="margin-top:10px"><button class="btn" id="useCalc">Use these numbers</button></div>';
+  $('#useCalc').addEventListener('click',()=>{
+    $('#gKcal').value=calc.kcal;$('#gP').value=calc.p;$('#gC').value=calc.c;$('#gF').value=calc.f;macroCheck();
+    toast('Filled in. Press Save goals to keep them.');$('#saveGoals').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+$('#resetBtn').addEventListener('click',()=>{
+  if(resetSure()){
+    try{localStorage.removeItem(KEY);}catch(e){}
+    state=defaults();view=todayStr();qz={i:0,score:0,answers:[],chosen:null};renderMe();toast('All data deleted');
+  }
+});
+
+/* ================= HELP ================= */
+const helpDlg=$('#helpDlg');
+$('#helpBtn').addEventListener('click',()=>helpDlg.showModal());
+$('#helpClose').addEventListener('click',()=>helpDlg.close());
+helpDlg.addEventListener('click',e=>{if(e.target===helpDlg)helpDlg.close();});
+
+/* ---- human touches ---- */
+function demoBar(){$('#demoBar').hidden=Object.keys(state.log).length>0||state.goalsSet;}
+function loadDemo(){
+  const E=(n,g,k,p,c,f,m)=>({id:'e'+Math.random().toString(36).slice(2),name:n,g:g,kcal:k,p:p,c:c,f:f,meal:m}),t=todayStr();
+  state.log[t]=[E('Masala oats with banana',250,340,11,58,7,'breakfast'),E('Dal, rice and sabzi',400,620,22,98,14,'lunch'),E('Roasted chana',40,160,9,24,3,'snacks')];
+  state.habits[t]={water:5,sleep:7,act:25};
+  [[1,1850,6,7.5,40,4],[2,2100,8,6.5,20,3],[3,1700,5,8,35,5],[4,1950,7,7,30,0],[5,2250,6,6,0,0]].forEach(r=>{
+    const d=shift(t,-r[0]),k=r[1];
+    state.log[d]=[E('Sample meals',500,k,k*.15/4,k*.55/4,k*.3/9,'lunch')];
+    state.habits[d]={water:r[2],sleep:r[3],act:r[4]};
+    if(r[5])state.quiz[d]={score:r[5],total:5,answers:[]};
+  });
+  save();renderToday();toast('Sample week loaded. Clear it any time: Profile, then Delete all data.');
+}
+$('#demoBtn').addEventListener('click',loadDemo);
+function resetSure(){const b=$('#resetBtn');if(b.dataset.sure){delete b.dataset.sure;b.textContent='Delete all data';return true;}b.dataset.sure='1';b.textContent='Tap again to delete everything';setTimeout(()=>{delete b.dataset.sure;b.textContent='Delete all data';},4000);return false;}
+$('#exportBtn').addEventListener('click',()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='wellnest-backup-'+todayStr()+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+});
+renderToday();
+})();
+</script>
+</body>
+</html>
